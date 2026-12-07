@@ -1,0 +1,8 @@
+#pragma once
+#include <fstream>
+#include <string>
+#include <vector>
+#include "flashcard.hpp"
+namespace reader {
+std::vector<flashcard> read_file(std::string file_name);
+}

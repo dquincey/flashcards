@@ -1,0 +1,7 @@
+{
+	"InstallScripts" : 
+	[
+		"/home/dtonmai/flashcards/build/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

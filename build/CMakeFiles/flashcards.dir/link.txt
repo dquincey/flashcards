@@ -1,0 +1,1 @@
+/usr/bin/c++ -Wl,--dependency-file=CMakeFiles/flashcards.dir/link.d CMakeFiles/flashcards.dir/src/flashcard.cpp.o CMakeFiles/flashcards.dir/src/list.cpp.o CMakeFiles/flashcards.dir/src/main.cpp.o CMakeFiles/flashcards.dir/src/reader.cpp.o CMakeFiles/flashcards.dir/src/writer.cpp.o -o flashcards
