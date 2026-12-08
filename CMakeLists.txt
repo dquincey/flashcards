@@ -4,18 +4,16 @@ project(flashcards VERSION 0.1.0 LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
+# target_link_libraries(flashcards PRIVATE termbox2)
 
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 add_executable(flashcards 
+src/termbox2.h
 src/flashcard.cpp
-src/flashcard.hpp
-src/list.cpp
-src/list.hpp
+src/order.cpp
+src/draw.cpp
 src/main.cpp
 src/reader.cpp
-src/reader.hpp
-src/termbox2.h
 src/writer.cpp
-src/writer.hpp
 )
 

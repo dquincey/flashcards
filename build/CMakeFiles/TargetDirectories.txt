@@ -1,3 +1,0 @@
-/home/dtonmai/flashcards/build/CMakeFiles/flashcards.dir
-/home/dtonmai/flashcards/build/CMakeFiles/edit_cache.dir
-/home/dtonmai/flashcards/build/CMakeFiles/rebuild_cache.dir
