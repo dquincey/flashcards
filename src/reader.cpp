@@ -31,10 +31,6 @@ std::vector<flashcard> read_file(std::string file_name)
         std::string side_one = l.substr(quote_positions[0] + 1, quote_positions[1] - 1 - quote_positions[0]);
         std::string side_two = l.substr(quote_positions[2] + 1, quote_positions[3] - 1 - quote_positions[2]);
         int priority = std::stoi(l.substr(quote_positions[4] + 1, quote_positions[4] - 1 - quote_positions[5]));
-        std::cerr << side_one << std::endl;
-
-        std::cerr << side_two << std::endl;
-        std::cerr << priority << std::endl;
         if (current < 6) {
             return flashcard("", "", 2);
         }
@@ -48,7 +44,6 @@ std::vector<flashcard> read_file(std::string file_name)
 void sort_flashcards(std::string filename)
 {
     for (flashcard i : read_file(filename)) {
-        std::cerr << i.priority << std::endl;
         order::list[i.priority].emplace_back(i);
     }
 }

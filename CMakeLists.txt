@@ -15,5 +15,7 @@ src/draw.cpp
 src/main.cpp
 src/reader.cpp
 src/writer.cpp
+src/event.cpp
+src/state.cpp
 )
 
