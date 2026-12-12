@@ -52,6 +52,9 @@ void resort()
             if (list[i][j].priority != i) {
                 list[list[i][j].priority].emplace_back(std::move(list[i][j]));
                 list[i].erase(list[i].begin() + j);
+                j--;
+            } else {
+                std::rotate(list[i].begin() + j, list[i].begin() + j + 1, list[i].end());
             }
         }
     }

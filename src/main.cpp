@@ -4,6 +4,7 @@
 #include "writer.hpp"
 #define TB_IMPL
 #include "termbox2.h"
+#include <print>
 #include "order.hpp"
 #include "state.hpp"
 #include "event.hpp"
@@ -11,6 +12,7 @@
 #define MIDDLE_X static_cast<int>(tb_width() / 2)
 #define MIDDLE_Y static_cast<int>(tb_height() / 2)
 bool running = true;
+void quit() { running = false; }
 int main()
 {
     tb_init();
@@ -19,17 +21,15 @@ int main()
     tb_event ev;
 
     reader::sort_flashcards("flashcards");
+
     order::randomise_next();
+    menu main_menu({ "Start Drilling", "Quit" }, true, MIDDLE_X, MIDDLE_Y, 10, 3);
 
-    menu mini_menu({ "main", "quit" }, false, MIDDLE_X, MIDDLE_Y, 10, 3);
-    menu main_menu({ "mini", "quit" }, true, MIDDLE_X, MIDDLE_Y, 10, 3);
-
-    mini_menu.set_commands({ [&]() { menu::switch_to(&main_menu); }, [&]() { running = false; } });
-    main_menu.set_commands({ [&]() { menu::switch_to(&mini_menu); }, [&]() { running = false; } });
+    main_menu.set_commands({ [&]() { flashcard::start_drilling(); }, [&]() { quit(); } });
 
     state::current_state = state::states::menu;
 
-    while (running && state::current_state != state::states::set_done) {
+    while (running) {
         tb_clear();
 
         switch (state::current_state) {
@@ -37,18 +37,22 @@ int main()
             draw::display_flashcard(order::get_next(), false);
             break;
         case state::states::flashcard_open:
-            draw::display_flashcard(order::get_next(), false);
+            draw::display_flashcard(order::get_next(), true);
             break;
         case state::states::menu:
             menu::current->render();
             break;
         default:
+            state::current_state = state::states::menu;
+            menu::current->render();
+            reader::sort_flashcards("flashcards");
             break;
         }
 
         tb_present();
 
         tb_poll_event(&ev);
+
         if (ev.ch == 'q') {
             running = false;
         }
@@ -65,9 +69,8 @@ int main()
                 menu::current->confirm();
             }
             break;
-
         case state::states::set_done:
-            running = false;
+            state::current_state = state::states::menu;
             break;
         case state::states::flashcard_closed:
             event::flip();
