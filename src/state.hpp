@@ -1,4 +1,5 @@
 #pragma once
+#include "menu.hpp"
 
 namespace state {
 enum class states {

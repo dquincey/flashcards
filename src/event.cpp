@@ -3,6 +3,7 @@
 #include "state.hpp"
 #include "reader.hpp"
 #include <algorithm>
+#include "menu.hpp"
 
 namespace event {
 void flip()
@@ -19,4 +20,5 @@ void assess(int level)
         order::resort();
     }
 }
+void switch_menu(menu& m) { }
 }

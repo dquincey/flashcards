@@ -17,5 +17,6 @@ src/reader.cpp
 src/writer.cpp
 src/event.cpp
 src/state.cpp
+src/menu.cpp
 )
 
