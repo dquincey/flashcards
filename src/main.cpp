@@ -5,6 +5,7 @@
 #define TB_IMPL
 #include "termbox2.h"
 #include <print>
+#include <iostream>
 #include "order.hpp"
 #include "state.hpp"
 #include "event.hpp"
@@ -26,8 +27,9 @@ int main()
     menu main_menu({ "Start Drilling", "Quit" }, true, MIDDLE_X, MIDDLE_Y, 10, 3);
 
     main_menu.set_commands({ [&]() { flashcard::start_drilling(); }, [&]() { quit(); } });
+    writer::editor editor("This is \na thing");
 
-    state::current_state = state::states::menu;
+    state::current_state = state::states::writing_one;
 
     while (running) {
         tb_clear();
@@ -41,6 +43,9 @@ int main()
             break;
         case state::states::menu:
             menu::current->render();
+            break;
+        case state::states::writing_one:
+            editor.render();
             break;
         default:
             state::current_state = state::states::menu;
@@ -80,6 +85,29 @@ int main()
                 event::assess(ev.ch - '0' - 1);
                 state::current_state = state::states::flashcard_closed;
                 order::randomise_next();
+            }
+            break;
+        case state::states::writing_one:
+            if (ev.key == TB_KEY_ARROW_UP) {
+                editor.change_cursor(0, -1);
+            }
+            if (ev.key == TB_KEY_ARROW_DOWN) {
+                editor.change_cursor(0, +1);
+            }
+            if (ev.key == TB_KEY_ARROW_LEFT) {
+                editor.change_cursor(-1, 0);
+            }
+            if (ev.key == TB_KEY_ARROW_RIGHT) {
+                editor.change_cursor(+1, 0);
+            }
+            if (ev.key == TB_KEY_BACKSPACE2 or ev.key == TB_KEY_BACKSPACE) {
+                editor.backspace();
+            }
+            if (ev.key == TB_KEY_ENTER) {
+                editor.newline();
+            }
+            if (ev.ch != 0) {
+                editor.insert_character(ev.ch);
             }
             break;
         default:

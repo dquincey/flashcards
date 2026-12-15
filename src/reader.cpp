@@ -33,7 +33,6 @@ std::vector<flashcard> read_file(std::string file_name)
         }
         std::string side_one = l.substr(quote_positions[0] + 1, quote_positions[1] - 1 - quote_positions[0]);
         std::string side_two = l.substr(quote_positions[2] + 1, quote_positions[3] - 1 - quote_positions[2]);
-        // int priority = std::stoi(l.substr(quote_positions[4] + 1, quote_positions[4] - 1 - quote_positions[5]));
         if (current < 4) {
             return flashcard("", "", 2);
         }

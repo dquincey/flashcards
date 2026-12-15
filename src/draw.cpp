@@ -1,8 +1,12 @@
 #include "draw.hpp"
 #include "termbox2.h"
+#include <algorithm>
+#include <string_view>
+#include <format>
 #include <optional>
 #include <print>
 #include <string>
+#include <iostream>
 #include <cmath>
 
 namespace draw {
@@ -36,8 +40,17 @@ void display_flashcard(flashcard fl, bool revealed)
     draw::make_square(mid + 1, y1, x2, y2);
 
     tb_print(x1 + 1, y1 + 1, TB_DEFAULT | TB_BOLD, TB_DEFAULT, fl.side_one.c_str());
+    // print_paragraph(fl.side_one, x1 + 1, y1 + 1);
     if (revealed) {
         tb_print(std::floor(tb_width() / 2 + 1) + 1, y1 + 1, TB_DEFAULT | TB_BOLD, TB_DEFAULT, fl.side_two.c_str());
+    }
+}
+void print_paragraph(const std::vector<std::string>& paragraph, int x, int y)
+{
+    int counter = 0;
+    for (std::string i : paragraph) {
+        tb_print(x, y + counter, TB_DEFAULT, TB_DEFAULT, i.c_str());
+        counter++;
     }
 }
 } // namespace draw

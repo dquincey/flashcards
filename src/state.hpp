@@ -7,6 +7,8 @@ enum class states {
     flashcard_closed,
     menu,
     set_done,
+    writing_one,
+    writing_two,
 };
 
 extern states current_state;
