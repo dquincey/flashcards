@@ -27,7 +27,7 @@ int main()
     menu main_menu({ "Start Drilling", "Quit" }, true, MIDDLE_X, MIDDLE_Y, 10, 3);
 
     main_menu.set_commands({ [&]() { flashcard::start_drilling(); }, [&]() { quit(); } });
-    writer::editor editor("This is \na thing");
+    writer::editor editor("This is \na thing", "Thing \n thing 2");
 
     state::current_state = state::states::writing_one;
 
@@ -44,6 +44,7 @@ int main()
         case state::states::menu:
             menu::current->render();
             break;
+        case state::states::writing_two:
         case state::states::writing_one:
             editor.render();
             break;
@@ -87,6 +88,7 @@ int main()
                 order::randomise_next();
             }
             break;
+        case state::states::writing_two:
         case state::states::writing_one:
             if (ev.key == TB_KEY_ARROW_UP) {
                 editor.change_cursor(0, -1);
@@ -105,6 +107,9 @@ int main()
             }
             if (ev.key == TB_KEY_ENTER) {
                 editor.newline();
+            }
+            if (ev.key == TB_KEY_TAB) {
+                editor.toggle_side();
             }
             if (ev.ch != 0) {
                 editor.insert_character(ev.ch);

@@ -12,10 +12,16 @@ public:
     void change_cursor(int x, int y);
     void backspace();
     void newline();
-    editor(std::string s);
+    void toggle_side();
+    editor(std::string s1, std::string s2);
 
 private:
-    int cursor_pos_x = 0, cursor_pos_y = 0;
-    std::vector<std::string> paragraph;
+    int cursor_pos_x, cursor_pos_y;
+    int last_cursor_pos_x, last_cursor_pos_y;
+
+    std::vector<std::string>& other_paragraph();
+    std::vector<std::string> paragraph_1;
+    std::vector<std::string> paragraph_2;
+    std::vector<std::string>& current_paragraph();
 };
 }
