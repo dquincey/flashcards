@@ -1,10 +1,13 @@
-#include "flashcard.hpp"
 #include "order.hpp"
+#include "flashcard.hpp"
 #include <print>
-flashcard::flashcard(std::string s1, std::string s2, int pri)
+flashcard::flashcard(std::string s1, std::string s2, int pri, int i, std::string f)
     : side_one(s1)
     , side_two(s2)
     , priority(pri)
+    , index(i)
+    , file(f)
+
 {
     priority = std::clamp(priority, 0, 2);
 }

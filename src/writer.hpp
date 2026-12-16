@@ -1,10 +1,11 @@
 #pragma once
 #include "flashcard.hpp"
 #include "order.hpp"
+#include "state.hpp"
 
 namespace writer {
 void write_flashcards(std::vector<flashcard> fl, std::string file_name);
-
+std::vector<std::string> get_paragraph(std::string str);
 class editor {
 public:
     void render();

@@ -5,6 +5,7 @@
 #include <print>
 #include <random>
 #include <iostream>
+#include "reader.hpp"
 #include "termbox2.h"
 #include <vector>
 #include <array>

@@ -24,12 +24,13 @@ int main()
     reader::sort_flashcards("flashcards");
 
     order::randomise_next();
-    menu main_menu({ "Start Drilling", "Quit" }, true, MIDDLE_X, MIDDLE_Y, 10, 3);
+    menu main_menu({ "Start Drilling", "Editor", "Quit" }, true, MIDDLE_X, MIDDLE_Y, 10, 3);
 
-    main_menu.set_commands({ [&]() { flashcard::start_drilling(); }, [&]() { quit(); } });
+    main_menu.set_commands(
+        { [&]() { event::start_drilling("flashcards"); }, [&]() { event::start_editing(); }, [&]() { quit(); } });
     writer::editor editor("This is \na thing", "Thing \n thing 2");
 
-    state::current_state = state::states::writing_one;
+    state::current_state = state::states::menu;
 
     while (running) {
         tb_clear();
@@ -119,6 +120,7 @@ int main()
             running = false;
             break;
         }
+        order::list_orders();
     }
     tb_shutdown();
 }

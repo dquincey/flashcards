@@ -7,6 +7,7 @@
 #include <print>
 #include <string>
 #include <iostream>
+#include "writer.hpp"
 #include <cmath>
 
 namespace draw {
@@ -37,12 +38,14 @@ void display_flashcard(flashcard fl, bool revealed)
     int mid = static_cast<int>((tb_width() - 1) / 2);
 
     draw::make_square(x1, y1, mid - 1, y2);
-    draw::make_square(mid + 1, y1, x2, y2);
-
-    tb_print(x1 + 1, y1 + 1, TB_DEFAULT | TB_BOLD, TB_DEFAULT, fl.side_one.c_str());
-    // print_paragraph(fl.side_one, x1 + 1, y1 + 1);
+    draw::make_square(x1, y2 + 1, x2, y2 + 3);
+    tb_print(x1 + 1, y2 + 2, TB_DIM | TB_ITALIC, TB_DEFAULT, std::format("{}: {}", fl.file, fl.index).c_str());
+    print_paragraph(writer::get_paragraph(fl.side_one), x1 + 1, y1 + 1);
     if (revealed) {
-        tb_print(std::floor(tb_width() / 2 + 1) + 1, y1 + 1, TB_DEFAULT | TB_BOLD, TB_DEFAULT, fl.side_two.c_str());
+        draw::make_square(mid + 1, y1, x2, y2, TB_YELLOW);
+        print_paragraph(writer::get_paragraph(fl.side_two), std::floor(tb_width() / 2 + 1) + 1, y1 + 1);
+    } else {
+        draw::make_square(mid + 1, y1, x2, y2);
     }
 }
 void print_paragraph(const std::vector<std::string>& paragraph, int x, int y)

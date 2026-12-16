@@ -21,4 +21,11 @@ void assess(int level)
     }
 }
 void switch_menu(menu& m) { }
+
+void start_drilling(std::string file_name)
+{
+    reader::sort_flashcards(file_name);
+    state::current_state = state::states::flashcard_closed;
+};
+void start_editing() { state::current_state = state::states::writing_one; }
 }
