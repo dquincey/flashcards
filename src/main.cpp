@@ -21,24 +21,26 @@ void quit()
 }
 int main()
 {
+    files::create_flashcard_directory();
     tb_init();
     tb_clear();
     tb_present();
     tb_event ev;
 
-    menu main_menu({ "Start Drilling", "Editor", "Quit" }, true, MIDDLE_X, MIDDLE_Y, 10, 3);
+    menu main_menu({ "Start Drilling", "Editor", "Quit" }, false, MIDDLE_X, MIDDLE_Y, 10, 3);
 
     main_menu.set_commands(
         { [&]() { event::start_drilling("flashcards"); }, [&]() { event::start_editing(); }, [&]() { quit(); } });
-    writer::editor editor("This is \na thing", "Thing \n thing 2");
 
-    files::create_flashcard_directory();
+    files::file_display file_display;
+
+    menu file_menu(file_display.get_file_names(), true, MIDDLE_X, MIDDLE_Y, 10, 3);
+
+    writer::editor editor("This is \na thing", "Thing \n thing 2");
 
     writer::write_flashcards({ flashcard("hi", "hello", 1, 0, "flashcards") }, "file");
 
     state::current_state = state::states::menu;
-
-    textbox text_box("HI");
 
     while (running) {
         tb_clear();
@@ -55,7 +57,6 @@ int main()
             break;
         case state::states::menu:
             menu::current->render();
-            text_box.render();
             break;
         case state::states::writing_two:
         case state::states::writing_one:
@@ -83,6 +84,7 @@ int main()
             quit();
         }
         if (ev.ch == 'q') {
+            menu::current = &main_menu;
             state::current_state = state::states::menu;
         }
         switch (state::current_state) {

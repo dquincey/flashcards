@@ -3,6 +3,7 @@
 #include "state.hpp"
 #include "reader.hpp"
 #include <algorithm>
+#include <filesystem>
 #include "menu.hpp"
 
 namespace event {
@@ -35,5 +36,8 @@ void start_drilling(std::string file_name)
     reader::read_file(file_name);
     state::current_state = state::states::flashcard_closed;
 };
-void start_editing() { state::current_state = state::states::writing_one; }
+void start_editing()
+{
+    state::current_state = state::states::writing_one;
+}
 }

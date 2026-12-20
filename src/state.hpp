@@ -13,5 +13,4 @@ enum class states {
 
 extern states current_state;
 
-extern bool textbox_open;
 }

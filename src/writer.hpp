@@ -2,6 +2,7 @@
 #include "flashcard.hpp"
 #include "order.hpp"
 #include "state.hpp"
+#include <filesystem>
 
 namespace writer {
 void write_flashcards(std::vector<flashcard> fl, std::string file_name);
@@ -14,6 +15,7 @@ public:
     void backspace();
     void newline();
     void toggle_side();
+    void push_to_file(std::filesystem::path path);
     editor(std::string s1, std::string s2);
 
 private:
