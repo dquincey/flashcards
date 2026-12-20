@@ -16,7 +16,7 @@ namespace writer {
 void write_flashcards(std::vector<flashcard> fl, std::string file_name)
 {
     file_name = (std::format("{}.txt", file_name));
-    std::filesystem::path file_path = root / file_name;
+    std::filesystem::path file_path = files::root / file_name;
     std::ofstream file(file_path);
     std::string final;
     for (flashcard i : fl) {

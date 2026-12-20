@@ -19,5 +19,6 @@ src/event.cpp
 src/state.cpp
 src/menu.cpp
 src/files.cpp
+src/textbox.cpp
 )
 

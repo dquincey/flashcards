@@ -11,10 +11,14 @@
 #include "event.hpp"
 #include "menu.hpp"
 #include "files.hpp"
+#include "textbox.hpp"
 #define MIDDLE_X static_cast<int>(tb_width() / 2)
 #define MIDDLE_Y static_cast<int>(tb_height() / 2)
 bool running = true;
-void quit() { running = false; }
+void quit()
+{
+    running = false;
+}
 int main()
 {
     tb_init();
@@ -34,6 +38,8 @@ int main()
 
     state::current_state = state::states::menu;
 
+    textbox text_box("HI");
+
     while (running) {
         tb_clear();
 
@@ -49,6 +55,7 @@ int main()
             break;
         case state::states::menu:
             menu::current->render();
+            text_box.render();
             break;
         case state::states::writing_two:
         case state::states::writing_one:

@@ -10,6 +10,8 @@
 #include <vector>
 #include <print>
 #include "draw.hpp"
+#include <filesystem>
+#include "files.hpp"
 #include "termbox2.h"
 
 namespace reader {
@@ -20,7 +22,8 @@ void read_file(std::string file_name)
     for (int i = 0; i < 3; i++) {
         order::index_list[i].clear();
     }
-    std::ifstream file(std::format("{}.txt", file_name));
+    std::filesystem::path file_path = files::root / std::format("{}.txt", file_name);
+    std::ifstream file(file_path);
     std::string line;
     int current_index = 0;
     auto find_newlines = [](std::string& str) {
