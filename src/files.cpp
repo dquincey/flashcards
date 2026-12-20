@@ -1,5 +1,6 @@
 #include "files.hpp"
 #include "draw.hpp"
+#include "event.hpp"
 #include <filesystem>
 #include <fstream>
 #include <vector>
@@ -25,13 +26,23 @@ void list_files()
     for (auto i : std::filesystem::directory_iterator(root)) {
         if (i.is_regular_file()) {
             file_list.emplace_back(i.path());
-            std::cerr << i.path().filename() << std::endl;
         }
     }
 }
 
-file_display::file_display()
+file_display::file_display(function_type type)
 {
+    if (type == EDIT) {
+        file_function = [&]() { };
+    }
+    if (type == DRILL) {
+        file_function = [&]() {
+            std::cerr << "focus is: " << menu::current->get_focus() << std::endl;
+            std::cerr << "file: " << file_paths[menu::current->get_focus()].filename() << std::endl;
+            event::start_drilling(file_paths[menu::current->get_focus()]);
+        };
+    }
+
     list_files();
     file_paths = file_list;
     for (auto i : file_paths) {
@@ -42,17 +53,18 @@ std::vector<std::string> file_display::get_file_names()
 {
     return file_names;
 }
-void file_display::move_focus(int change)
+
+std::vector<std::function<void()>> file_display::get_functions()
 {
-    focus += change;
-    focus = std::clamp(focus, 0, static_cast<int>(file_paths.size()));
+    std::vector<std::function<void()>> return_vector;
+    for (int i = 0; i < static_cast<int>(file_paths.size()); i++) {
+        return_vector.emplace_back(file_function);
+    }
+    return return_vector;
 }
-std::filesystem::path file_display::get_current_file()
+
+std::vector<std::filesystem::path> file_display::get_paths()
 {
-    return file_paths[focus];
-}
-int file_display::get_focus()
-{
-    return focus;
+    return file_paths;
 }
 }

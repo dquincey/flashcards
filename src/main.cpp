@@ -27,15 +27,16 @@ int main()
     tb_present();
     tb_event ev;
 
-    menu main_menu({ "Start Drilling", "Editor", "Quit" }, false, MIDDLE_X, MIDDLE_Y, 10, 3);
+    menu main_menu({ "Start Drilling", "Editor", "Quit" }, true, MIDDLE_X, MIDDLE_Y, 10, 3);
+
+    files::file_display drill_display(files::DRILL);
+
+    menu drill_display_menu(drill_display.get_file_names(), false, MIDDLE_X, MIDDLE_Y, 10, 3);
+
+    drill_display_menu.set_commands(drill_display.get_functions());
 
     main_menu.set_commands(
-        { [&]() { event::start_drilling("flashcards"); }, [&]() { event::start_editing(); }, [&]() { quit(); } });
-
-    files::file_display file_display;
-
-    menu file_menu(file_display.get_file_names(), true, MIDDLE_X, MIDDLE_Y, 10, 3);
-
+        { [&]() { menu::switch_to(&drill_display_menu); }, [&]() { event::start_editing(); }, [&]() { quit(); } });
     writer::editor editor("This is \na thing", "Thing \n thing 2");
 
     writer::write_flashcards({ flashcard("hi", "hello", 1, 0, "flashcards") }, "file");

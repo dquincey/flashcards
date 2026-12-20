@@ -1,5 +1,6 @@
 #pragma once
 #include <string>
+#include <filesystem>
 namespace reader {
-void read_file(std::string file_name);
+void read_file(std::filesystem::path file_path);
 }

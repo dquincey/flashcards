@@ -10,7 +10,5 @@ enum class states {
     writing_one,
     writing_two,
 };
-
 extern states current_state;
-
 }

@@ -13,6 +13,7 @@ public:
     void hide();
     void render();
     void set_commands(std::vector<std::function<void()>> commands);
+    int get_focus();
     menu(std::vector<std::string> new_opts, bool enable, int X, int Y, int pad_x, int pad_y);
 
 private:

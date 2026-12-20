@@ -14,8 +14,14 @@ void menu::up()
         focus -= 1;
     }
 }
-void menu::confirm() { opt_commands[focus](); }
-void menu::hide() { enabled = false; };
+void menu::confirm()
+{
+    opt_commands[focus]();
+}
+void menu::hide()
+{
+    enabled = false;
+};
 void menu::render()
 {
     draw::make_square(x1, y1, x2, y2);
@@ -31,7 +37,10 @@ void menu::render()
         tb_print(x1 + padding_x, start_y + i, TB_DEFAULT, TB_DEFAULT | background, opts[i].c_str());
     }
 }
-void menu::set_commands(std::vector<std::function<void()>> commands) { opt_commands = commands; }
+void menu::set_commands(std::vector<std::function<void()>> commands)
+{
+    opt_commands = commands;
+}
 menu::menu(std::vector<std::string> new_opts, bool enable, int X, int Y, int pad_x, int pad_y)
     : opts(new_opts)
     , padding_x(pad_x)
@@ -56,4 +65,11 @@ menu::menu(std::vector<std::string> new_opts, bool enable, int X, int Y, int pad
     }
 }
 
-void menu::switch_to(menu* m) { current = m; }
+int menu::get_focus()
+{
+    return focus;
+}
+void menu::switch_to(menu* m)
+{
+    current = m;
+}

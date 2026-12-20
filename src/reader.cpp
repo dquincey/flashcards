@@ -7,6 +7,7 @@
 #include <iostream>
 #include <fstream>
 #include "order.hpp"
+#include <ostream>
 #include <vector>
 #include <print>
 #include "draw.hpp"
@@ -16,13 +17,13 @@
 
 namespace reader {
 
-void read_file(std::string file_name)
+void read_file(std::filesystem::path file_path)
 {
     order::flashcard_list.clear();
     for (int i = 0; i < 3; i++) {
         order::index_list[i].clear();
     }
-    std::filesystem::path file_path = files::root / std::format("{}.txt", file_name);
+    std::cerr << "reading: " << file_path << std::endl;
     std::ifstream file(file_path);
     std::string line;
     int current_index = 0;
@@ -51,9 +52,9 @@ void read_file(std::string file_name)
         find_newlines(side_one);
         find_newlines(side_two);
         if (current < 4) {
-            return flashcard("", "", 2, current_index, file_name);
+            return flashcard("", "", 2, current_index, file_path.stem());
         }
-        return flashcard(side_one, side_two, 1, current_index, file_name);
+        return flashcard(side_one, side_two, 1, current_index, file_path.stem());
     };
     while (std::getline(file, line)) {
         flashcard fl = get_flashcard(line);
