@@ -3,7 +3,8 @@
 #include "flashcard.hpp"
 
 namespace order {
-extern std::array<std::vector<flashcard>, 3> list;
+extern std::array<std::vector<int>, 3> index_list;
+extern std::vector<flashcard> flashcard_list;
 flashcard& get_next();
 void shuffle_cards();
 void resort();

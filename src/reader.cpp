@@ -14,10 +14,13 @@
 
 namespace reader {
 
-std::vector<flashcard> read_file(std::string file_name)
+void read_file(std::string file_name)
 {
+    order::flashcard_list.clear();
+    for (int i = 0; i < 3; i++) {
+        order::index_list[i].clear();
+    }
     std::ifstream file(std::format("{}.txt", file_name));
-    std::vector<flashcard> return_vector;
     std::string line;
     int current_index = 0;
     auto find_newlines = [](std::string& str) {
@@ -27,9 +30,10 @@ std::vector<flashcard> read_file(std::string file_name)
             }
         }
     };
+    std::array<int, 4> quote_positions;
     auto get_flashcard = [&](const std::string l) -> flashcard {
-        std::array<int, 4> quote_positions;
         int current = 0;
+
         for (int i = 0; i < static_cast<int>(l.size()); i++) {
             if (l[i] == '\"') {
                 quote_positions[current] = i;
@@ -48,17 +52,12 @@ std::vector<flashcard> read_file(std::string file_name)
         }
         return flashcard(side_one, side_two, 1, current_index, file_name);
     };
-
     while (std::getline(file, line)) {
-        return_vector.emplace_back(get_flashcard(line));
+        flashcard fl = get_flashcard(line);
+        order::flashcard_list.emplace_back(fl);
+        order::index_list[fl.priority].emplace_back(fl.index);
         current_index++;
     }
-    return return_vector;
-}
-void sort_flashcards(std::string filename)
-{
-    for (flashcard i : read_file(filename)) {
-        order::list[i.priority].emplace_back(i);
-    }
+    order::shuffle_cards();
 }
 }

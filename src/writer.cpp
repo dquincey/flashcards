@@ -7,17 +7,25 @@
 #include <fstream>
 #include <vector>
 #include "state.hpp"
+#include <filesystem>
+#include <cstdlib>
+#include "files.hpp"
+
 namespace writer {
+
 void write_flashcards(std::vector<flashcard> fl, std::string file_name)
 {
-    std::ofstream file(std::format("{}.txt", file_name));
+    file_name = (std::format("{}.txt", file_name));
+    std::filesystem::path file_path = root / file_name;
+    std::ofstream file(file_path);
     std::string final;
     for (flashcard i : fl) {
-        final += std::format("\"{}\" \"{}\" \"{}\"\n", i.side_one, i.side_two, i.priority);
+        final += std::format("\"{}\" \"{}\" \n", i.side_one, i.side_two);
     }
     file << final;
     file.close();
 }
+
 std::vector<std::string> get_paragraph(std::string str)
 {
     std::vector<std::string> paragraph;
@@ -32,6 +40,8 @@ std::vector<std::string> get_paragraph(std::string str)
     paragraph.emplace_back(str.substr(start));
     return paragraph;
 }
+
+// All the editor functions
 
 void editor::render()
 {

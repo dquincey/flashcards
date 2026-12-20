@@ -10,6 +10,7 @@
 #include "state.hpp"
 #include "event.hpp"
 #include "menu.hpp"
+#include "files.hpp"
 #define MIDDLE_X static_cast<int>(tb_width() / 2)
 #define MIDDLE_Y static_cast<int>(tb_height() / 2)
 bool running = true;
@@ -21,20 +22,24 @@ int main()
     tb_present();
     tb_event ev;
 
-    reader::sort_flashcards("flashcards");
-
-    order::randomise_next();
     menu main_menu({ "Start Drilling", "Editor", "Quit" }, true, MIDDLE_X, MIDDLE_Y, 10, 3);
 
     main_menu.set_commands(
         { [&]() { event::start_drilling("flashcards"); }, [&]() { event::start_editing(); }, [&]() { quit(); } });
     writer::editor editor("This is \na thing", "Thing \n thing 2");
 
+    files::create_flashcard_directory();
+
+    writer::write_flashcards({ flashcard("hi", "hello", 1, 0, "flashcards") }, "file");
+
     state::current_state = state::states::menu;
 
     while (running) {
         tb_clear();
 
+        if (state::current_state == state::states::flashcard_closed) {
+            order::randomise_next();
+        }
         switch (state::current_state) {
         case state::states::flashcard_closed:
             draw::display_flashcard(order::get_next(), false);
@@ -49,19 +54,29 @@ int main()
         case state::states::writing_one:
             editor.render();
             break;
+        case state::states::set_done:
+            state::current_state = state::states::menu;
+            menu::current->render();
+            break;
         default:
             state::current_state = state::states::menu;
             menu::current->render();
-            reader::sort_flashcards("flashcards");
             break;
+        }
+        if (state::current_state == state::states::set_done) {
+            state::current_state = state::states::menu;
+            menu::current->render();
         }
 
         tb_present();
 
         tb_poll_event(&ev);
 
+        if (ev.ch == 'Q') {
+            quit();
+        }
         if (ev.ch == 'q') {
-            running = false;
+            state::current_state = state::states::menu;
         }
         switch (state::current_state) {
         case state::states::menu:
@@ -76,9 +91,6 @@ int main()
                 menu::current->confirm();
             }
             break;
-        case state::states::set_done:
-            state::current_state = state::states::menu;
-            break;
         case state::states::flashcard_closed:
             event::flip();
             break;
@@ -86,8 +98,8 @@ int main()
             if (ev.ch == '1' || ev.ch == '2' || ev.ch == '3') {
                 event::assess(ev.ch - '0' - 1);
                 state::current_state = state::states::flashcard_closed;
-                order::randomise_next();
             }
+            // order::list_orders();
             break;
         case state::states::writing_two:
         case state::states::writing_one:
@@ -116,11 +128,13 @@ int main()
                 editor.insert_character(ev.ch);
             }
             break;
+        case state::states::set_done:
+            state::current_state = state::states::menu;
+            break;
         default:
             running = false;
             break;
         }
-        order::list_orders();
     }
     tb_shutdown();
 }

@@ -1,8 +1,5 @@
 #pragma once
 #include <string>
-#include <vector>
-#include "flashcard.hpp"
 namespace reader {
-std::vector<flashcard> read_file(std::string file_name);
-void sort_flashcards(std::string filename);
+void read_file(std::string file_name);
 }
