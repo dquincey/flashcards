@@ -1,7 +1,9 @@
 #include "writer.hpp"
+#include "order.hpp"
 #include <algorithm>
 #include <format>
 #include "draw.hpp"
+#include "reader.hpp"
 #include "termbox2.h"
 #include <iostream>
 #include <fstream>
@@ -26,6 +28,13 @@ void write_flashcards(std::vector<flashcard> fl, std::string file_name)
     file.close();
 }
 
+void write_flashcard(std::string s1, std::string s2, std::filesystem::path path)
+{
+    std::ofstream file(path, std::ios::app);
+    file << std::format("\"{}\" \"{}\" \n", s1, s2);
+    file.close();
+}
+
 std::vector<std::string> get_paragraph(std::string str)
 {
     std::vector<std::string> paragraph;
@@ -39,6 +48,14 @@ std::vector<std::string> get_paragraph(std::string str)
     }
     paragraph.emplace_back(str.substr(start));
     return paragraph;
+}
+std::string unparagraph(std::vector<std::string> paragraph)
+{
+    std::string final;
+    for (std::string i : paragraph) {
+        final += i + '\\' + 'n';
+    }
+    return final;
 }
 
 // All the editor functions
@@ -70,6 +87,23 @@ editor::editor(std::string s1, std::string s2)
     cursor_pos_x = current_paragraph().back().size();
     last_cursor_pos_x = other_paragraph().back().size();
     last_cursor_pos_y = other_paragraph().size() - 1;
+}
+
+editor::editor()
+{
+    clear();
+}
+
+void editor::clear()
+{
+    paragraph_2.clear();
+    paragraph_1.clear();
+    cursor_pos_y = 0;
+    cursor_pos_x = 0;
+    last_cursor_pos_x = 0;
+    last_cursor_pos_y = 0;
+    paragraph_1.emplace_back("");
+    paragraph_2.emplace_back("");
 }
 std::vector<std::string>& editor::current_paragraph()
 {
@@ -132,5 +166,11 @@ void editor::toggle_side()
     }
     std::swap(last_cursor_pos_x, cursor_pos_x);
     std::swap(last_cursor_pos_y, cursor_pos_y);
+}
+void editor::push_to_file(std::filesystem::path path)
+{
+    write_flashcard(unparagraph(paragraph_1), unparagraph(paragraph_2), path);
+    clear();
+    state::current_state = state::states::writing_one;
 }
 }

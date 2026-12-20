@@ -6,6 +6,7 @@
 
 namespace writer {
 void write_flashcards(std::vector<flashcard> fl, std::string file_name);
+void write_flashcard(std::string s1, std::string s2, std::filesystem::path path);
 std::vector<std::string> get_paragraph(std::string str);
 class editor {
 public:
@@ -16,7 +17,10 @@ public:
     void newline();
     void toggle_side();
     void push_to_file(std::filesystem::path path);
+    void clear();
     editor(std::string s1, std::string s2);
+    editor();
+    static inline std::filesystem::path edited_file;
 
 private:
     int cursor_pos_x, cursor_pos_y;

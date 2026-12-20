@@ -23,7 +23,6 @@ void read_file(std::filesystem::path file_path)
     for (int i = 0; i < 3; i++) {
         order::index_list[i].clear();
     }
-    std::cerr << "reading: " << file_path << std::endl;
     std::ifstream file(file_path);
     std::string line;
     int current_index = 0;

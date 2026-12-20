@@ -1,6 +1,7 @@
 #include "files.hpp"
 #include "draw.hpp"
 #include "event.hpp"
+#include "menu.hpp"
 #include <filesystem>
 #include <fstream>
 #include <vector>
@@ -23,6 +24,7 @@ void create_directory(std::filesystem::path path, std::string name)
 }
 void list_files()
 {
+    file_list.clear();
     for (auto i : std::filesystem::directory_iterator(root)) {
         if (i.is_regular_file()) {
             file_list.emplace_back(i.path());
@@ -33,14 +35,10 @@ void list_files()
 file_display::file_display(function_type type)
 {
     if (type == EDIT) {
-        file_function = [&]() { };
+        file_function = [&]() { event::start_editing(file_paths[menu::current->get_focus()]); };
     }
     if (type == DRILL) {
-        file_function = [&]() {
-            std::cerr << "focus is: " << menu::current->get_focus() << std::endl;
-            std::cerr << "file: " << file_paths[menu::current->get_focus()].filename() << std::endl;
-            event::start_drilling(file_paths[menu::current->get_focus()]);
-        };
+        file_function = [&]() { event::start_drilling(file_paths[menu::current->get_focus()]); };
     }
 
     list_files();

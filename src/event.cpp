@@ -1,4 +1,5 @@
 #include "event.hpp"
+#include "writer.hpp"
 #include "order.hpp"
 #include "state.hpp"
 #include "reader.hpp"
@@ -31,13 +32,14 @@ void assess(int level)
         }
     }
 }
-void start_drilling(std::string file_name)
+void start_drilling(std::filesystem::path path)
 {
-    reader::read_file(file_name);
+    reader::read_file(path);
     state::current_state = state::states::flashcard_closed;
 };
-void start_editing()
+void start_editing(std::filesystem::path path)
 {
     state::current_state = state::states::writing_one;
+    writer::editor::edited_file = path;
 }
 }

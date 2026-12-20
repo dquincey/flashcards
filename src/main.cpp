@@ -1,4 +1,5 @@
 #include "draw.hpp"
+#include "files.hpp"
 #include "flashcard.hpp"
 #include "reader.hpp"
 #include "writer.hpp"
@@ -24,6 +25,7 @@ int main()
     files::create_flashcard_directory();
     tb_init();
     tb_clear();
+    tb_hide_cursor();
     tb_present();
     tb_event ev;
 
@@ -31,13 +33,20 @@ int main()
 
     files::file_display drill_display(files::DRILL);
 
+    files::file_display editing_display(files::EDIT);
+
     menu drill_display_menu(drill_display.get_file_names(), false, MIDDLE_X, MIDDLE_Y, 10, 3);
+
+    menu editing_display_menu(editing_display.get_file_names(), false, MIDDLE_X, MIDDLE_Y, 10, 3);
 
     drill_display_menu.set_commands(drill_display.get_functions());
 
-    main_menu.set_commands(
-        { [&]() { menu::switch_to(&drill_display_menu); }, [&]() { event::start_editing(); }, [&]() { quit(); } });
-    writer::editor editor("This is \na thing", "Thing \n thing 2");
+    editing_display_menu.set_commands(editing_display.get_functions());
+
+    main_menu.set_commands({ [&]() { menu::switch_to(&drill_display_menu); },
+        [&]() { menu::switch_to(&editing_display_menu); }, [&]() { quit(); } });
+
+    writer::editor editor;
 
     writer::write_flashcards({ flashcard("hi", "hello", 1, 0, "flashcards") }, "file");
 
@@ -81,10 +90,11 @@ int main()
 
         tb_poll_event(&ev);
 
-        if (ev.ch == 'Q') {
+        if (ev.key == TB_KEY_CTRL_Q) {
             quit();
         }
-        if (ev.ch == 'q') {
+        if (ev.key == TB_KEY_ESC) {
+            tb_hide_cursor();
             menu::current = &main_menu;
             state::current_state = state::states::menu;
         }
@@ -133,6 +143,9 @@ int main()
             }
             if (ev.key == TB_KEY_TAB) {
                 editor.toggle_side();
+            }
+            if (ev.key == TB_KEY_BACK_TAB) {
+                editor.push_to_file(files::root / writer::editor::edited_file);
             }
             if (ev.ch != 0) {
                 editor.insert_character(ev.ch);
