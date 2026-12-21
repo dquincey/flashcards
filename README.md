@@ -3,11 +3,9 @@
 This is a simple terminal based spaced repition app made using **termbox2** and **C++**. 
 I made this because I would usually use org drill, but its syntax is a bit hard to remember. My version has really easy syntax, and an (ok) editor for making the flashcards. 
 
-<img width="615" height="377" alt="image" src="https://github.com/user-attachments/assets/fc556a9b-d88e-4e67-90e0-d942d12e99a2" /> 
+<img width="2138" height="973" alt="image" src="https://github.com/user-attachments/assets/a96f32d5-6b7c-4624-9936-180e46f671b0" />
 
-But right now, it just has a drill mode, and not a writing mode.
-
-<img width="1602" height="602" alt="image" src="https://github.com/user-attachments/assets/22ca9c20-824c-4b21-be1f-3336c3038865" />
+<img width="2138" height="973" alt="image" src="https://github.com/user-attachments/assets/0c2c7589-7210-4d21-af8f-fb47d8d1366a" />
 
 
 
@@ -44,9 +42,10 @@ In a `.txt` file in a `~/Flashcards/` directory, put your flashcards in the foll
 _use "\n" instead of an actual new line or else it won't work and don't use quotes `""` either_
 
 **OR** you can use the built in editor (but you have to make the file yourself first).
-### Editor 
+### Editor
 Press *tab* to switch which side you're editing
 Press *shift-tab* to append it to the file you chose to edit.
+<img width="2138" height="973" alt="image" src="https://github.com/user-attachments/assets/422b71e3-1a4e-4d0e-b524-62e0f2c093b3" />
 
 
 ## Installation
